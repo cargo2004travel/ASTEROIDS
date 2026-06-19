@@ -1,793 +1,227 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ASTEROIDS - 100 FASES</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{width:100%;height:100%;overflow:hidden;background:#000;touch-action:none;-webkit-user-select:none;user-select:none}
-canvas{display:block;position:fixed;top:0;left:0;width:100%;height:100%;touch-action:none}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabor da Holanda | Restaurante Típico Holandês</title>
+    <style>
+        :root {
+            --dutch-orange: #FF4F00;
+            --dutch-blue: #1E4D9D;
+            --white: #FFFFFF;
+            --off-white: #F9F9F9;
+            --dark-gray: #333333;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--off-white);
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--dutch-blue);
+            color: var(--white);
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 5px solid var(--dutch-orange);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .hero {
+            background-color: var(--dutch-orange);
+            color: var(--white);
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        h2.section-title {
+            text-align: center;
+            color: var(--dutch-blue);
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid var(--dutch-orange);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .menu-item {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--dutch-orange);
+        }
+
+        .menu-content {
+            padding: 1.5rem;
+        }
+
+        .menu-title {
+            font-size: 1.5rem;
+            color: var(--dutch-blue);
+            margin: 0 0 0.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-price {
+            color: var(--dutch-orange);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .menu-desc {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            .hero h2 { font-size: 2rem; }
+        }
+    </style>
 </head>
 <body>
-<canvas id="c"></canvas>
-<script>
-var canvas = document.getElementById('c');
-var ctx = canvas.getContext('2d');
-var W, H, DPR;
 
-function resize() {
-  DPR = Math.min(window.devicePixelRatio || 1, 2);
-  W = window.innerWidth;
-  H = window.innerHeight;
-  canvas.width = W * DPR;
-  canvas.height = H * DPR;
-}
-resize();
-window.addEventListener('resize', function() { resize(); initStars(); });
+    <header>
+        <h1>Sabor da Holanda</h1>
+        <p>A autêntica culinária dos Países Baixos, agora no Brasil!</p>
+    </header>
+
+    <div class="hero">
+        <h2>Bem-vindo à Experiência Holandesa</h2>
+        <p>Preparamos um cardápio especial com os melhores e mais tradicionais pratos da Holanda. Ingredientes selecionados para uma viagem gastronômica inesquecível.</p>
+    </div>
+
+    <div class="container" style="text-align: center;">
+        <h2 class="section-title">Nosso Cardápio</h2>
+
+        <div class="menu-grid">
+            <!-- Bitterballen -->
+            <div class="menu-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Bitterballen_mosterd_mayo.jpg/1280px-Bitterballen_mosterd_mayo.jpg" alt="Bitterballen">
+                <div class="menu-content">
+                    <h3 class="menu-title">
+                        Bitterballen
+                        <span class="menu-price">R$ 79,00</span>
+                    </h3>
+                    <p class="menu-desc">(Croquetes de Carne)</p>
+                    <p>O petisco mais famoso da Holanda! Deliciosos croquetes de carne, crocantes por fora e cremosos por dentro, servidos tradicionalmente com mostarda.</p>
+                </div>
+            </div>
+
+            <!-- Kibbeling -->
+            <div class="menu-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/2021-10-13-Kibbeling-4943.jpg/1280px-2021-10-13-Kibbeling-4943.jpg" alt="Kibbeling">
+                <div class="menu-content">
+                    <h3 class="menu-title">
+                        Kibbeling
+                        <span class="menu-price">R$ 59,90</span>
+                    </h3>
+                    <p class="menu-desc">(Iscas de Peixe Frito)</p>
+                    <p>Pedaços de peixe branco fresco, empanados e fritos até ficarem dourados. Servidos com um molho tártaro especial à moda holandesa.</p>
+                </div>
+            </div>
+
+            <!-- Stamppot -->
+            <div class="menu-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Boerenkool_stamppot.jpg/1280px-Boerenkool_stamppot.jpg" alt="Stamppot">
+                <div class="menu-content">
+                    <h3 class="menu-title">
+                        Stamppot
+                        <span class="menu-price">R$ 26,02</span>
+                    </h3>
+                    <p class="menu-desc">(Purê de Batata com Vegetais e Salsicha)</p>
+                    <p>O prato clássico de inverno holandês. Um nutritivo purê de batatas misturado com vegetais frescos e acompanhado da tradicional salsicha Rookworst.</p>
+                </div>
+            </div>
+
+            <!-- Pannenkoeken -->
+            <div class="menu-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg/960px-Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg" alt="Pannenkoeken">
+                <div class="menu-content">
+                    <h3 class="menu-title">
+                        Pannenkoeken
+                        <span class="menu-price">R$ 8,98</span>
+                    </h3>
+                    <p class="menu-desc">(Panqueca Holandesa)</p>
+                    <p>Nossas panquecas são maiores e mais finas que as americanas, recheadas com deliciosos ingredientes doces ou salgados à sua escolha.</p>
+                </div>
+            </div>
+
+            <!-- Stroopwafel -->
+            <div class="menu-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Stroopwafels_01.jpg/1280px-Stroopwafels_01.jpg" alt="Stroopwafel">
+                <div class="menu-content">
+                    <h3 class="menu-title">
+                        Stroopwafel
+                        <span class="menu-price">R$ 15,00</span>
+                    </h3>
+                    <p class="menu-desc">(Biscoito com Caramelo)</p>
+                    <p>Duas finas camadas de waffle com um recheio generoso de calda de caramelo no meio. A sobremesa mais amada dos Países Baixos!</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Sabor da Holanda. Trazendo as delícias de Amsterdã para você.</p>
+    </footer>
 
-// ============ AUDIO ============
-var audioCtx = null;
-var thrustOsc = null;
-var thrustGain = null;
-
-function initAudio() {
-  if (audioCtx) { if (audioCtx.state === 'suspended') audioCtx.resume(); return; }
-  try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {}
-}
-
-function playSound(type) {
-  if (!audioCtx) return;
-  var now = audioCtx.currentTime;
-
-  if (type === 'shoot') {
-    var o = audioCtx.createOscillator();
-    var g = audioCtx.createGain();
-    o.type = 'square';
-    o.frequency.setValueAtTime(880, now);
-    o.frequency.exponentialRampToValueAtTime(220, now + 0.08);
-    g.gain.setValueAtTime(0.1, now);
-    g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-    o.connect(g).connect(audioCtx.destination);
-    o.start(now); o.stop(now + 0.1);
-  }
-
-  if (type === 'explode') {
-    var dur = 0.3;
-    var len = Math.floor(audioCtx.sampleRate * dur);
-    var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-    var data = buf.getChannelData(0);
-    for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
-    var src = audioCtx.createBufferSource(); src.buffer = buf;
-    var filt = audioCtx.createBiquadFilter();
-    filt.type = 'lowpass';
-    filt.frequency.setValueAtTime(600, now);
-    filt.frequency.exponentialRampToValueAtTime(40, now + dur);
-    var gn = audioCtx.createGain();
-    gn.gain.setValueAtTime(0.2, now);
-    gn.gain.exponentialRampToValueAtTime(0.001, now + dur);
-    src.connect(filt).connect(gn).connect(audioCtx.destination);
-    src.start(now);
-  }
-
-  if (type === 'shipDie') {
-    var dur2 = 0.6;
-    var len2 = Math.floor(audioCtx.sampleRate * dur2);
-    var buf2 = audioCtx.createBuffer(1, len2, audioCtx.sampleRate);
-    var data2 = buf2.getChannelData(0);
-    for (var j = 0; j < len2; j++) data2[j] = (Math.random() * 2 - 1) * (1 - j / len2);
-    var src2 = audioCtx.createBufferSource(); src2.buffer = buf2;
-    var gn2 = audioCtx.createGain();
-    gn2.gain.setValueAtTime(0.25, now);
-    gn2.gain.exponentialRampToValueAtTime(0.001, now + dur2);
-    src2.connect(gn2).connect(audioCtx.destination);
-    src2.start(now);
-  }
-
-  if (type === 'extraLife') {
-    [523,659,784,1047].forEach(function(freq, idx) {
-      var o2 = audioCtx.createOscillator();
-      var g2 = audioCtx.createGain();
-      o2.type = 'sine'; o2.frequency.value = freq;
-      var t = now + idx * 0.08;
-      g2.gain.setValueAtTime(0, t);
-      g2.gain.linearRampToValueAtTime(0.1, t + 0.01);
-      g2.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
-      o2.connect(g2).connect(audioCtx.destination);
-      o2.start(t); o2.stop(t + 0.25);
-    });
-  }
-
-  if (type === 'victory') {
-    [392,494,587,784,587,784,1047].forEach(function(freq, idx) {
-      var o3 = audioCtx.createOscillator();
-      var g3 = audioCtx.createGain();
-      o3.type = 'triangle'; o3.frequency.value = freq;
-      var t2 = now + idx * 0.12;
-      g3.gain.setValueAtTime(0, t2);
-      g3.gain.linearRampToValueAtTime(0.13, t2 + 0.02);
-      g3.gain.exponentialRampToValueAtTime(0.001, t2 + 0.35);
-      o3.connect(g3).connect(audioCtx.destination);
-      o3.start(t2); o3.stop(t2 + 0.4);
-    });
-  }
-}
-
-function startThrustSound() {
-  if (!audioCtx || thrustOsc) return;
-  var bl = audioCtx.sampleRate * 2;
-  var buf = audioCtx.createBuffer(1, bl, audioCtx.sampleRate);
-  var d = buf.getChannelData(0);
-  for (var i = 0; i < bl; i++) d[i] = Math.random() * 2 - 1;
-  thrustOsc = audioCtx.createBufferSource();
-  thrustOsc.buffer = buf; thrustOsc.loop = true;
-  var filt = audioCtx.createBiquadFilter();
-  filt.type = 'lowpass'; filt.frequency.value = 250;
-  thrustGain = audioCtx.createGain();
-  thrustGain.gain.value = 0;
-  thrustOsc.connect(filt).connect(thrustGain).connect(audioCtx.destination);
-  thrustOsc.start();
-}
-
-function setThrustVol(v) {
-  if (!thrustGain || !audioCtx) return;
-  thrustGain.gain.setTargetAtTime(v, audioCtx.currentTime, 0.05);
-}
-
-// ============ CONSTANTS ============
-var SR = 15, THRUST = 280, ROT = 4.2, FRIC = 0.993, MAXV = 400;
-var BSPD = 500, BLIFE = 1.5, MAXB = 5, FCD = 0.12;
-var ASMIN = 30, ASMAX = 100;
-var SZ_L = 40, SZ_M = 22, SZ_S = 12;
-var PT_L = 20, PT_M = 50, PT_S = 100;
-var INIT_AST = 6, LIVES = 3, XSCORE = 10000;
-var INV_T = 2.5, RSP_T = 2.0, WAVE_D = 2.0;
-var MAX_WAVE = 100;
-
-// ============ STATE ============
-var state = 'menu';
-var score = 0, lives = LIVES, wave = 1, nextLife = XSCORE;
-var stateTimer = 0, shake = 0, flashA = 0;
-var victoryTimer = 0;
-var totalAsteroidsDestroyed = 0;
-
-// ============ SHIP ============
-var ship = { x:0, y:0, vx:0, vy:0, ang:-Math.PI/2, alive:false, thrust:false, inv:false, invT:0, blink:true, blinkT:0 };
-
-function respawnShip() {
-  ship.x = W / 2; ship.y = H / 2;
-  var tries = 0;
-  while (tries < 30) {
-    var safe = true;
-    for (var i = 0; i < asteroids.length; i++) {
-      if (dst(ship.x, ship.y, asteroids[i].x, asteroids[i].y) < asteroids[i].rad + 120) { safe = false; break; }
-    }
-    if (safe) break;
-    ship.x = 100 + Math.random() * (W - 200);
-    ship.y = 100 + Math.random() * (H - 200);
-    tries++;
-  }
-  ship.vx = 0; ship.vy = 0; ship.ang = -Math.PI / 2;
-  ship.alive = true; ship.thrust = false;
-  ship.inv = true; ship.invT = INV_T;
-  ship.blink = true; ship.blinkT = 0;
-}
-
-// ============ ASTEROIDS ============
-var asteroids = [];
-
-function mkAst(x, y, sz, bonus) {
-  var ang = Math.random() * Math.PI * 2;
-  var spd = ASMIN + Math.random() * (ASMAX - ASMIN) + (bonus || 0);
-  var vs = [], nv = 8 + Math.floor(Math.random() * 5);
-  for (var i = 0; i < nv; i++) vs.push({ a: (i / nv) * Math.PI * 2, r: 0.65 + Math.random() * 0.35 });
-  var rad = sz === 'large' ? SZ_L : sz === 'medium' ? SZ_M : SZ_S;
-  return { x:x, y:y, vx:Math.cos(ang)*spd, vy:Math.sin(ang)*spd, sz:sz, rad:rad, vs:vs, ra:Math.random()*Math.PI*2, rs:(Math.random()-0.5)*2 };
-}
-
-function getWaveConfig(w) {
-  // Escala a dificuldade ao longo das 100 fases
-  // Asteroides iniciais: 6 no wave 1, vai crescendo
-  var baseCount = INIT_AST + Math.floor((w - 1) * 0.8);
-  var count = Math.min(baseCount, 18);
-  // Bonus de velocidade cresce a cada wave
-  var speedBonus = (w - 1) * 4;
-  return { count: count, speedBonus: speedBonus };
-}
-
-function spawnWave() {
-  var cfg = getWaveConfig(wave);
-  for (var i = 0; i < cfg.count; i++) {
-    var x, y, tr = 0;
-    do { x = Math.random() * W; y = Math.random() * H; tr++; }
-    while (dst(x, y, ship.x, ship.y) < 200 && tr < 50);
-    asteroids.push(mkAst(x, y, 'large', cfg.speedBonus));
-  }
-}
-
-function demoAsteroids() {
-  asteroids = [];
-  var sizes = ['large','medium','small'];
-  for (var i = 0; i < 6; i++) asteroids.push(mkAst(Math.random()*W, Math.random()*H, sizes[i%3], 0));
-}
-
-// ============ BULLETS ============
-var bullets = [], fireCD = 0;
-
-function fire() {
-  if (!ship.alive || bullets.length >= MAXB || fireCD > 0) return;
-  bullets.push({ x:ship.x + Math.cos(ship.ang)*SR, y:ship.y + Math.sin(ship.ang)*SR, vx:Math.cos(ship.ang)*BSPD + ship.vx*0.2, vy:Math.sin(ship.ang)*BSPD + ship.vy*0.2, life:BLIFE, tr:[] });
-  fireCD = FCD;
-  playSound('shoot');
-}
-
-// ============ PARTICLES ============
-var particles = [];
-function spPart(x, y, col, n, spd) {
-  if (particles.length > 200) return;
-  for (var i = 0; i < n; i++) {
-    var a = Math.random() * Math.PI * 2, s = spd * (0.2 + Math.random() * 0.8);
-    particles.push({ x:x, y:y, vx:Math.cos(a)*s, vy:Math.sin(a)*s, life:0.5+Math.random()*0.5, ml:0.7, col:col, sz:1+Math.random()*2.5 });
-  }
-}
-
-// ============ STARS ============
-var stars = [];
-function initStars() {
-  stars = [];
-  for (var i = 0; i < 100; i++) stars.push({ x:Math.random()*W, y:Math.random()*H, s:0.5+Math.random()*1.5, b:0.08+Math.random()*0.2, tw:0.3+Math.random()*2 });
-}
-initStars();
-
-// ============ HELPERS ============
-function dst(x1,y1,x2,y2) { return Math.hypot(x1-x2,y1-y2); }
-function wrap(o) {
-  var m = 40;
-  if (o.x < -m) o.x += W + m*2; if (o.x > W+m) o.x -= W + m*2;
-  if (o.y < -m) o.y += H + m*2; if (o.y > H+m) o.y -= H + m*2;
-}
-
-// ============ INPUT ============
-var keys = {};
-document.addEventListener('keydown', function(e) {
-  keys[e.code] = true;
-  if (['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].indexOf(e.code) >= 0) e.preventDefault();
-  initAudio();
-  if (state === 'menu' || state === 'gameOver' || state === 'victory') startGame();
-});
-document.addEventListener('keyup', function(e) { keys[e.code] = false; });
-
-var joystick = null, touchingFire = false, ptrs = new Map();
-
-canvas.addEventListener('pointerdown', function(e) {
-  e.preventDefault(); initAudio();
-  if (state === 'menu' || state === 'gameOver' || state === 'victory') { startGame(); return; }
-  if (state !== 'playing' && state !== 'respawning') return;
-  var rect = canvas.getBoundingClientRect();
-  var x = e.clientX - rect.left, y = e.clientY - rect.top;
-  var side = x < W * 0.45 ? 'L' : 'R';
-  ptrs.set(e.pointerId, { x:x, y:y, side:side });
-  if (side === 'L') joystick = { bx:x, by:y, cx:x, cy:y };
-  else { touchingFire = true; fire(); }
-});
-canvas.addEventListener('pointermove', function(e) {
-  e.preventDefault();
-  var rect = canvas.getBoundingClientRect();
-  var x = e.clientX - rect.left, y = e.clientY - rect.top;
-  var p = ptrs.get(e.pointerId);
-  if (p) { p.x = x; p.y = y; if (p.side === 'L' && joystick) { joystick.cx = x; joystick.cy = y; } }
-});
-function ptrUp(e) {
-  e.preventDefault();
-  var p = ptrs.get(e.pointerId);
-  if (p) {
-    if (p.side === 'L') joystick = null;
-    else { touchingFire = false; ptrs.forEach(function(pp, id) { if (id !== e.pointerId && pp.side === 'R') touchingFire = true; }); }
-    ptrs.delete(e.pointerId);
-  }
-}
-canvas.addEventListener('pointerup', ptrUp);
-canvas.addEventListener('pointercancel', ptrUp);
-canvas.addEventListener('contextmenu', function(e) { e.preventDefault(); });
-
-// ============ GAME FLOW ============
-function startGame() {
-  state = 'playing'; score = 0; lives = LIVES; wave = 1; nextLife = XSCORE;
-  shake = 0; flashA = 0; victoryTimer = 0; totalAsteroidsDestroyed = 0;
-  asteroids = []; bullets = []; particles = [];
-  respawnShip(); spawnWave(); startThrustSound();
-}
-
-function destroyAst(a) {
-  totalAsteroidsDestroyed++;
-  score += (a.sz === 'large' ? PT_L : a.sz === 'medium' ? PT_M : PT_S);
-  if (score >= nextLife) { lives++; nextLife += XSCORE; playSound('extraLife'); }
-  shake = a.sz === 'large' ? 8 : a.sz === 'medium' ? 5 : 3;
-  var pn = a.sz === 'large' ? 20 : a.sz === 'medium' ? 12 : 7;
-  var ps = a.sz === 'large' ? 150 : a.sz === 'medium' ? 110 : 70;
-  spPart(a.x, a.y, '#ff8a50', pn, ps);
-  playSound('explode');
-  if (a.sz !== 'small') {
-    var ns = a.sz === 'large' ? 'medium' : 'small';
-    for (var i = 0; i < 2; i++) {
-      var na = mkAst(a.x, a.y, ns, 0);
-      na.vx = a.vx * 0.4 + (Math.random()-0.5) * 80;
-      na.vy = a.vy * 0.4 + (Math.random()-0.5) * 80;
-      asteroids.push(na);
-    }
-  }
-  var idx = asteroids.indexOf(a);
-  if (idx !== -1) asteroids.splice(idx, 1);
-}
-
-function destroyShip() {
-  ship.alive = false;
-  spPart(ship.x, ship.y, '#00ffd5', 25, 200);
-  shake = 12; flashA = 0.4;
-  playSound('shipDie');
-  lives--;
-  if (lives <= 0) { state = 'gameOver'; setThrustVol(0); }
-  else { state = 'respawning'; stateTimer = RSP_T; }
-}
-
-function advanceWave() {
-  if (wave >= MAX_WAVE) {
-    // Venceu as 100 fases!
-    state = 'victory';
-    victoryTimer = 5.0;
-    setThrustVol(0);
-    playSound('victory');
-    // Bonus por completar
-    score += 50000;
-  } else {
-    wave++;
-    state = 'waveDelay';
-    stateTimer = WAVE_D;
-  }
-}
-
-// ============ UPDATE ============
-function update(dt) {
-  shake *= 0.88; if (shake < 0.3) shake = 0;
-  flashA = Math.max(0, flashA - dt * 2);
-  updParts(dt);
-
-  if (state === 'menu') { updAst(dt); return; }
-
-  if (state === 'victory') {
-    updAst(dt);
-    victoryTimer -= dt;
-    // Explosao festiva de particulas
-    if (Math.random() < 0.3) {
-      var rx = W * 0.2 + Math.random() * W * 0.6;
-      var ry = H * 0.2 + Math.random() * H * 0.6;
-      var rc = ['#ff2d6b','#00ffd5','#ffd700','#40e0ff','#ff8a50'][Math.floor(Math.random()*5)];
-      spPart(rx, ry, rc, 3, 100);
-    }
-    if (victoryTimer <= 0) {
-      // Volta para wave 1 mantendo score e vidas
-      wave = 1;
-      state = 'waveDelay';
-      stateTimer = WAVE_D;
-      asteroids = [];
-      bullets = [];
-    }
-    return;
-  }
-
-  if (state === 'gameOver') { updAst(dt); return; }
-
-  if (state === 'respawning') { stateTimer -= dt; updAst(dt); updBul(dt); if (stateTimer <= 0) { respawnShip(); state = 'playing'; } return; }
-
-  if (state === 'waveDelay') { stateTimer -= dt; updAst(dt); updBul(dt); if (stateTimer <= 0) { spawnWave(); state = 'playing'; } return; }
-
-  // Playing
-  var ja = null, jt = false;
-  if (joystick) {
-    var dx = joystick.cx - joystick.bx, dy = joystick.cy - joystick.by;
-    var d = Math.hypot(dx, dy);
-    if (d > 12) { ja = Math.atan2(dy, dx); jt = d > 25; }
-  }
-  if (keys.ArrowLeft || keys.KeyA) ship.ang -= ROT * dt;
-  if (keys.ArrowRight || keys.KeyD) ship.ang += ROT * dt;
-  if (keys.ArrowUp || keys.KeyW) jt = true;
-  if (keys.Space) fire();
-  if (ja !== null) {
-    var df = ja - ship.ang;
-    while (df > Math.PI) df -= Math.PI * 2;
-    while (df < -Math.PI) df += Math.PI * 2;
-    if (Math.abs(df) > 0.03) ship.ang += Math.sign(df) * Math.min(Math.abs(df), ROT * 2.5 * dt);
-  }
-  ship.thrust = jt && ship.alive;
-  if (ship.thrust) {
-    ship.vx += Math.cos(ship.ang) * THRUST * dt;
-    ship.vy += Math.sin(ship.ang) * THRUST * dt;
-    var sp = Math.hypot(ship.vx, ship.vy);
-    if (sp > MAXV) { ship.vx = (ship.vx/sp)*MAXV; ship.vy = (ship.vy/sp)*MAXV; }
-    setThrustVol(0.06);
-  } else setThrustVol(0);
-  var fr = Math.pow(FRIC, dt * 60);
-  ship.vx *= fr; ship.vy *= fr;
-  ship.x += ship.vx * dt; ship.y += ship.vy * dt;
-  wrap(ship);
-  if (ship.inv) {
-    ship.invT -= dt; ship.blinkT += dt;
-    if (ship.blinkT > 0.08) { ship.blinkT = 0; ship.blink = !ship.blink; }
-    if (ship.invT <= 0) { ship.inv = false; ship.blink = true; }
-  }
-  if (touchingFire) fire();
-  fireCD = Math.max(0, fireCD - dt);
-  updBul(dt); updAst(dt);
-
-  // Bullet vs Asteroid
-  for (var i = bullets.length - 1; i >= 0; i--) {
-    var b = bullets[i];
-    for (var j = asteroids.length - 1; j >= 0; j--) {
-      if (dst(b.x, b.y, asteroids[j].x, asteroids[j].y) < asteroids[j].rad + 2) {
-        bullets.splice(i, 1); destroyAst(asteroids[j]); break;
-      }
-    }
-  }
-  // Ship vs Asteroid
-  if (ship.alive && !ship.inv) {
-    for (var k = 0; k < asteroids.length; k++) {
-      if (dst(ship.x, ship.y, asteroids[k].x, asteroids[k].y) < asteroids[k].rad + SR * 0.5) { destroyShip(); break; }
-    }
-  }
-  // Wave clear
-  if (asteroids.length === 0 && state === 'playing') {
-    advanceWave();
-  }
-}
-
-function updBul(dt) {
-  for (var i = bullets.length - 1; i >= 0; i--) {
-    var b = bullets[i];
-    b.tr.push({ x: b.x, y: b.y }); if (b.tr.length > 4) b.tr.shift();
-    b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt; wrap(b);
-    if (b.life <= 0) bullets.splice(i, 1);
-  }
-}
-function updAst(dt) {
-  for (var i = 0; i < asteroids.length; i++) {
-    var a = asteroids[i]; a.x += a.vx * dt; a.y += a.vy * dt; a.ra += a.rs * dt; wrap(a);
-  }
-}
-function updParts(dt) {
-  for (var i = particles.length - 1; i >= 0; i--) {
-    var p = particles[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
-    if (p.life <= 0) particles.splice(i, 1);
-  }
-}
-
-// ============ RENDER ============
-function render() {
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  ctx.fillStyle = '#08080f';
-  ctx.fillRect(0, 0, W, H);
-
-  if (shake > 0.5) {
-    ctx.translate((Math.random()-0.5)*shake*2, (Math.random()-0.5)*shake*2);
-  }
-
-  drawGrid(); drawStars(); drawAsts(); drawBuls();
-
-  if ((state === 'playing' || state === 'respawning' || state === 'waveDelay') && ship.alive && (!ship.inv || ship.blink)) drawShip();
-
-  drawParts();
-
-  if (flashA > 0.01) { ctx.fillStyle = 'rgba(255,255,255,' + flashA + ')'; ctx.fillRect(-40, -40, W+80, H+80); }
-
-  if (state === 'playing' || state === 'respawning' || state === 'waveDelay') drawHUD();
-  if (state === 'waveDelay') drawWaveTxt();
-  if (state === 'menu') drawMenu();
-  if (state === 'gameOver') drawGO();
-  if (state === 'victory') drawVictory();
-  if (state === 'playing' || state === 'respawning') drawTC();
-
-  drawVignette();
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-}
-
-function drawGrid() {
-  ctx.strokeStyle = 'rgba(0,255,213,0.02)';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  for (var x = 0; x <= W; x += 80) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
-  for (var y = 0; y <= H; y += 80) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
-  ctx.stroke();
-}
-
-function drawStars() {
-  var t = performance.now() / 1000;
-  for (var i = 0; i < stars.length; i++) {
-    var s = stars[i];
-    var a = s.b + Math.sin(t * s.tw) * 0.05;
-    ctx.fillStyle = 'rgba(180,200,255,' + Math.max(0, a) + ')';
-    ctx.fillRect(s.x, s.y, s.s, s.s);
-  }
-}
-
-function drawShip() {
-  ctx.save();
-  ctx.translate(ship.x, ship.y);
-  ctx.rotate(ship.ang);
-  var r = SR;
-  ctx.shadowBlur = 12; ctx.shadowColor = '#00ffd5';
-  ctx.strokeStyle = '#00ffd5'; ctx.lineWidth = 2; ctx.lineJoin = 'round';
-  ctx.beginPath();
-  ctx.moveTo(r * 1.2, 0); ctx.lineTo(-r * 0.8, -r * 0.6);
-  ctx.lineTo(-r * 0.35, 0); ctx.lineTo(-r * 0.8, r * 0.6);
-  ctx.closePath(); ctx.stroke();
-  if (ship.thrust) {
-    ctx.shadowColor = '#ff7043'; ctx.shadowBlur = 18;
-    ctx.strokeStyle = '#ff7043'; ctx.lineWidth = 2;
-    var fl = 0.3 + Math.random() * 0.7;
-    ctx.beginPath();
-    ctx.moveTo(-r * 0.5, -r * 0.25);
-    ctx.lineTo(-r * (0.7 + fl * 0.5), 0);
-    ctx.lineTo(-r * 0.5, r * 0.25);
-    ctx.stroke();
-  }
-  ctx.restore();
-}
-
-function drawAsts() {
-  for (var k = 0; k < asteroids.length; k++) {
-    var a = asteroids[k];
-    ctx.save();
-    ctx.translate(a.x, a.y);
-    ctx.rotate(a.ra);
-    ctx.shadowBlur = 6; ctx.shadowColor = '#ff8a50';
-    ctx.strokeStyle = '#ffab76';
-    ctx.lineWidth = a.sz === 'large' ? 1.8 : a.sz === 'medium' ? 1.4 : 1;
-    ctx.lineJoin = 'round';
-    ctx.beginPath();
-    for (var i = 0; i < a.vs.length; i++) {
-      var v = a.vs[i];
-      var px = Math.cos(v.a) * v.r * a.rad;
-      var py = Math.sin(v.a) * v.r * a.rad;
-      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-    }
-    ctx.closePath(); ctx.stroke();
-    ctx.restore();
-  }
-}
-
-function drawBuls() {
-  for (var i = 0; i < bullets.length; i++) {
-    var b = bullets[i];
-    for (var j = 0; j < b.tr.length; j++) {
-      var t = b.tr[j];
-      ctx.fillStyle = 'rgba(64,224,255,' + ((j / b.tr.length) * 0.4) + ')';
-      ctx.beginPath(); ctx.arc(t.x, t.y, 1.5, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.shadowBlur = 10; ctx.shadowColor = '#40e0ff';
-    ctx.fillStyle = '#fff';
-    ctx.beginPath(); ctx.arc(b.x, b.y, 2, 0, Math.PI * 2); ctx.fill();
-  }
-  ctx.shadowBlur = 0;
-}
-
-function drawParts() {
-  for (var i = 0; i < particles.length; i++) {
-    var p = particles[i];
-    var a = Math.max(0, p.life / p.ml);
-    ctx.globalAlpha = a;
-    ctx.fillStyle = p.col;
-    var s = p.sz * a;
-    ctx.fillRect(p.x - s*0.5, p.y - s*0.5, s, s);
-  }
-  ctx.globalAlpha = 1;
-}
-
-// ---- Wave progress bar ----
-function drawWaveBar() {
-  var bw = Math.min(200, W * 0.3);
-  var bh = 6;
-  var bx = W - 20 - bw;
-  var by = 48;
-  // Background
-  ctx.fillStyle = 'rgba(255,45,107,0.15)';
-  ctx.fillRect(bx, by, bw, bh);
-  // Fill
-  var pct = wave / MAX_WAVE;
-  ctx.fillStyle = '#ff2d6b';
-  ctx.fillRect(bx, by, bw * pct, bh);
-  // Border
-  ctx.strokeStyle = 'rgba(255,45,107,0.4)';
-  ctx.lineWidth = 1;
-  ctx.strokeRect(bx, by, bw, bh);
-}
-
-function drawHUD() {
-  ctx.font = '18px "Courier New", monospace';
-  ctx.fillStyle = '#00ffd5';
-  ctx.textAlign = 'left';
-  ctx.fillText('SCORE ' + String(score).padStart(6, '0'), 20, 36);
-
-  // Lives
-  ctx.strokeStyle = '#00ffd5'; ctx.lineWidth = 1.2;
-  for (var i = 0; i < lives; i++) {
-    ctx.save();
-    ctx.translate(28 + i * 22, 65);
-    ctx.rotate(-Math.PI / 2);
-    ctx.beginPath();
-    ctx.moveTo(8, 0); ctx.lineTo(-5, -4); ctx.lineTo(-2.5, 0); ctx.lineTo(-5, 4);
-    ctx.closePath(); ctx.stroke();
-    ctx.restore();
-  }
-
-  // Wave number + progress
-  ctx.font = '12px "Courier New", monospace';
-  ctx.fillStyle = '#ff2d6b';
-  ctx.textAlign = 'right';
-  ctx.fillText('WAVE ' + wave + ' / ' + MAX_WAVE, W - 20, 36);
-  ctx.textAlign = 'left';
-
-  drawWaveBar();
-}
-
-function drawWaveTxt() {
-  var a = Math.min(1, Math.min(1, (WAVE_D - stateTimer) / 0.3), Math.min(1, stateTimer / 0.3));
-  if (a <= 0) return;
-  ctx.globalAlpha = Math.max(0, a);
-  ctx.textAlign = 'center';
-  ctx.font = 'bold 28px "Courier New", monospace';
-  ctx.fillStyle = '#ff2d6b';
-  ctx.fillText('WAVE ' + wave, W / 2, H / 2 - 10);
-  // Mostra dificuldade
-  ctx.font = '12px "Courier New", monospace';
-  ctx.fillStyle = '#00ffd5';
-  ctx.globalAlpha = Math.max(0, a * 0.6);
-  var diff = wave <= 20 ? 'FACIL' : wave <= 50 ? 'MEDIO' : wave <= 80 ? 'DIFICIL' : 'INSANO';
-  ctx.fillText(diff, W / 2, H / 2 + 20);
-  ctx.globalAlpha = 1;
-  ctx.textAlign = 'left';
-}
-
-function drawMenu() {
-  ctx.textAlign = 'center';
-  var ts = Math.min(44, W * 0.06);
-  ctx.font = 'bold ' + ts + 'px "Courier New", monospace';
-  ctx.fillStyle = '#00ffd5';
-  ctx.fillText('ASTEROIDS', W / 2, H / 2 - 70);
-
-  ctx.font = '14px "Courier New", monospace';
-  ctx.fillStyle = '#ff2d6b';
-  ctx.fillText('100 FASES', W / 2, H / 2 - 35);
-
-  ctx.font = 'bold ' + Math.min(14, W * 0.02) + 'px "Courier New", monospace';
-  ctx.fillStyle = '#ff2d6b';
-  ctx.globalAlpha = 0.4 + Math.sin(performance.now() / 400) * 0.6;
-  ctx.fillText('TOQUE PARA JOGAR', W / 2, H / 2 + 15);
-  ctx.globalAlpha = 1;
-
-  ctx.font = Math.min(10, W * 0.014) + 'px "Courier New", monospace';
-  ctx.fillStyle = '#00ffd5';
-  ctx.globalAlpha = 0.3;
-  ctx.fillText('ESQUERDA: MOVER  |  DIREITA: ATIRAR', W / 2, H / 2 + 55);
-  ctx.fillText('TECLADO: SETAS + ESPACO', W / 2, H / 2 + 75);
-  ctx.fillText('COMPLETE 100 FASES PARA VENCER', W / 2, H / 2 + 100);
-  ctx.globalAlpha = 1;
-  ctx.textAlign = 'left';
-}
-
-function drawGO() {
-  ctx.textAlign = 'center';
-  ctx.font = 'bold 32px "Courier New", monospace';
-  ctx.fillStyle = '#ff2d6b';
-  ctx.fillText('GAME OVER', W / 2, H / 2 - 40);
-
-  ctx.font = '14px "Courier New", monospace';
-  ctx.fillStyle = '#00ffd5';
-  ctx.fillText('SCORE: ' + score, W / 2, H / 2 - 5);
-  ctx.fillText('WAVE: ' + wave + ' / ' + MAX_WAVE, W / 2, H / 2 + 20);
-
-  ctx.font = '11px "Courier New", monospace';
-  ctx.fillStyle = '#ff2d6b';
-  ctx.globalAlpha = 0.3 + Math.sin(performance.now() / 400) * 0.7;
-  ctx.fillText('TOQUE PARA JOGAR NOVAMENTE', W / 2, H / 2 + 60);
-  ctx.globalAlpha = 1;
-  ctx.textAlign = 'left';
-}
-
-function drawVictory() {
-  ctx.textAlign = 'center';
-
-  // Glow effect pulsante
-  var pulse = 0.7 + Math.sin(performance.now() / 200) * 0.3;
-  ctx.globalAlpha = pulse;
-
-  ctx.font = 'bold ' + Math.min(40, W * 0.055) + 'px "Courier New", monospace';
-  ctx.fillStyle = '#ffd700';
-  ctx.fillText('PARABENS!', W / 2, H / 2 - 70);
-
-  ctx.globalAlpha = 1;
-
-  ctx.font = 'bold 20px "Courier New", monospace';
-  ctx.fillStyle = '#00ffd5';
-  ctx.fillText('100 FASES COMPLETAS!', W / 2, H / 2 - 25);
-
-  ctx.font = '16px "Courier New", monospace';
-  ctx.fillStyle = '#ff2d6b';
-  ctx.fillText('SCORE: ' + score, W / 2, H / 2 + 15);
-  ctx.fillStyle = '#ffd700';
-  ctx.fillText('BONUS: +50000', W / 2, H / 2 + 40);
-
-  ctx.font = '11px "Courier New", monospace';
-  ctx.fillStyle = '#00ffd5';
-  ctx.globalAlpha = 0.3 + Math.sin(performance.now() / 400) * 0.7;
-  ctx.fillText('O JOGO REINICIARA NA FASE 1', W / 2, H / 2 + 80);
-  ctx.fillText('SCORE E VIDAS MANTIDOS', W / 2, H / 2 + 98);
-  ctx.globalAlpha = 1;
-
-  // Confetes
-  for (var i = 0; i < particles.length && i < 40; i++) {
-    var p = particles[i];
-    var al = Math.max(0, p.life / p.ml);
-    ctx.globalAlpha = al;
-    ctx.fillStyle = p.col;
-    var sz = p.sz * al * 1.5;
-    ctx.fillRect(p.x - sz*0.5, p.y - sz*0.5, sz, sz);
-  }
-  ctx.globalAlpha = 1;
-
-  ctx.textAlign = 'left';
-}
-
-function drawTC() {
-  if (joystick) {
-    ctx.globalAlpha = 0.15; ctx.strokeStyle = '#00ffd5'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(joystick.bx, joystick.by, 55, 0, Math.PI * 2); ctx.stroke();
-    var dx = joystick.cx - joystick.bx, dy = joystick.cy - joystick.by;
-    var d = Math.hypot(dx, dy), cl = Math.min(d, 45), an = Math.atan2(dy, dx);
-    ctx.globalAlpha = 0.3;
-    ctx.fillStyle = '#00ffd5';
-    ctx.beginPath(); ctx.arc(joystick.bx + Math.cos(an)*cl, joystick.by + Math.sin(an)*cl, 18, 0, Math.PI * 2); ctx.fill();
-  } else {
-    ctx.globalAlpha = 0.06; ctx.strokeStyle = '#00ffd5'; ctx.lineWidth = 1;
-    ctx.setLineDash([4,4]);
-    ctx.beginPath(); ctx.arc(100, H - 110, 45, 0, Math.PI * 2); ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.font = '8px "Courier New", monospace'; ctx.fillStyle = '#00ffd5';
-    ctx.globalAlpha = 0.1; ctx.textAlign = 'center';
-    ctx.fillText('MOVER', 100, H - 55);
-    ctx.textAlign = 'left';
-  }
-  var fx = W - 100, fy = H - 110, fr = 45;
-  ctx.globalAlpha = touchingFire ? 0.25 : 0.06;
-  ctx.strokeStyle = '#ff2d6b'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.arc(fx, fy, fr, 0, Math.PI * 2); ctx.stroke();
-  if (touchingFire) {
-    ctx.globalAlpha = 0.15; ctx.fillStyle = '#ff2d6b';
-    ctx.beginPath(); ctx.arc(fx, fy, 28, 0, Math.PI * 2); ctx.fill();
-  }
-  ctx.globalAlpha = touchingFire ? 0.3 : 0.1;
-  ctx.font = '8px "Courier New", monospace'; ctx.fillStyle = '#ff2d6b';
-  ctx.textAlign = 'center'; ctx.fillText('FOGO', fx, fy + fr + 18);
-  ctx.textAlign = 'left'; ctx.globalAlpha = 1;
-}
-
-function drawVignette() {
-  var grd = ctx.createRadialGradient(W/2, H/2, Math.min(W,H)*0.4, W/2, H/2, Math.max(W,H)*0.75);
-  grd.addColorStop(0, 'transparent');
-  grd.addColorStop(1, 'rgba(0,0,0,0.35)');
-  ctx.fillStyle = grd;
-  ctx.fillRect(-40, -40, W + 80, H + 80);
-}
-
-// ============ GAME LOOP ============
-var lastT = 0;
-function loop(ts) {
-  var dt = Math.min((ts - lastT) / 1000, 0.05);
-  lastT = ts;
-  update(dt);
-  render();
-  requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);
-</script>
 </body>
 </html>
