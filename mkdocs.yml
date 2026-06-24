@@ -1,0 +1,67 @@
+site_name: Enciclopédia Visual Definitiva de IA e Programação
+site_description: A mais completa enciclopédia de Inteligência Artificial, Engenharia de Software e Tecnologias Modernas.
+site_author: Equipe Multidisciplinar de Especialistas
+
+theme:
+  name: material
+  language: pt-BR
+  palette:
+    - scheme: default
+      primary: black
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Mudar para modo escuro
+    - scheme: slate
+      primary: black
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Mudar para modo claro
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - admonition
+  - pymdownx.details
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - attr_list
+  - md_in_html
+
+plugins:
+  - search
+
+nav:
+  - Início: index.md
+  - Volume 1 — Fundamentos da IA: vol1-fundamentos/index.md
+  - Volume 2 — Glossário Completo:
+    - vol2-glossario/index.md
+    - LLM: vol2-glossario/llm.md
+  - Volume 3 — Arquitetura dos LLMs: vol3-arquitetura/index.md
+  - Volume 4 — Prompt Engineering: vol4-prompt-engineering/index.md
+  - Volume 5 — RAG: vol5-rag/index.md
+  - Volume 6 — Agentes de IA: vol6-agentes/index.md
+  - Volume 7 — MCP: vol7-mcp/index.md
+  - Volume 8 — APIs de IA: vol8-apis/index.md
+  - Volume 9 — Cloud e Infraestrutura: vol9-cloud/index.md
+  - Volume 10 — Segurança e Governança: vol10-seguranca/index.md
+  - Volume 11 — Desenvolvimento de Produtos com IA: vol11-produtos/index.md
