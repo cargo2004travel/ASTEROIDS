@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabor da Holanda | Restaurante Holandês</title>
+    <style>
+        :root {
+            --dutch-orange: #FF4F00;
+            --dutch-blue: #21468B;
+            --dutch-white: #FFFFFF;
+            --bg-color: #F8F9FA;
+            --text-color: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--dutch-blue);
+            color: var(--dutch-white);
+            text-align: center;
+            padding: 4rem 2rem;
+            border-bottom: 8px solid var(--dutch-orange);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--dutch-blue);
+            margin: 3rem 0 2rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: var(--dutch-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-content {
+            padding: 1.5rem;
+        }
+
+        .menu-title {
+            font-size: 1.5rem;
+            color: var(--dutch-orange);
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-price {
+            font-weight: bold;
+            color: var(--dutch-blue);
+            font-size: 1.2rem;
+        }
+
+        .menu-desc {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            background-color: var(--dutch-blue);
+            color: var(--dutch-white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Sabor da Holanda</h1>
+        <p>A autêntica gastronomia dos Países Baixos, preparada com carinho e tradição. Venha experimentar os clássicos que conquistaram o mundo!</p>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">Nosso Cardápio</h2>
+
+        <div class="menu-grid">
+
+            <!-- Item 1: Bitterballen -->
+            <div class="menu-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/ec/Bitterballen_in_a_pub.jpg" alt="Bitterballen" class="menu-img">
+                <div class="menu-content">
+                    <div class="menu-title">
+                        Bitterballen
+                        <span class="menu-price">R$ 35,00</span>
+                    </div>
+                    <p class="menu-desc">Famosos bolinhos fritos e crocantes por fora, recheados com um cremoso ensopado de carne. Perfeitos para petiscar com mostarda e cerveja.</p>
+                </div>
+            </div>
+
+            <!-- Item 2: Kroketten -->
+            <div class="menu-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Twee_kroketten.jpg/800px-Twee_kroketten.jpg" alt="Kroketten" class="menu-img">
+                <div class="menu-content">
+                    <div class="menu-title">
+                        Kroketten
+                        <span class="menu-price">R$ 25,00</span>
+                    </div>
+                    <p class="menu-desc">Croquetes de carne ao estilo holandês, mais alongados e super recheados. Tradicionalmente servidos no pão ou como aperitivo.</p>
+                </div>
+            </div>
+
+            <!-- Item 3: Stamppot -->
+            <div class="menu-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Stamppot_boerenkool.jpg/800px-Stamppot_boerenkool.jpg" alt="Stamppot" class="menu-img">
+                <div class="menu-content">
+                    <div class="menu-title">
+                        Stamppot
+                        <span class="menu-price">R$ 65,00</span>
+                    </div>
+                    <p class="menu-desc">O prato mais tradicional do inverno holandês. Um nutritivo purê de batatas misturado com couve (boerenkool) e servido com salsicha defumada (Rookworst).</p>
+                </div>
+            </div>
+
+            <!-- Item 4: Pannenkoeken -->
+            <div class="menu-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Pannenkoek_spek_kaas_Heeze.jpg/800px-Pannenkoek_spek_kaas_Heeze.jpg" alt="Pannenkoeken" class="menu-img">
+                <div class="menu-content">
+                    <div class="menu-title">
+                        Pannenkoeken
+                        <span class="menu-price">R$ 45,00</span>
+                    </div>
+                    <p class="menu-desc">Autênticas panquecas holandesas, grandes e finas. Escolha entre opções doces ou salgadas, como bacon e queijo ou calda de maçã.</p>
+                </div>
+            </div>
+
+            <!-- Item 5: Poffertjes -->
+            <div class="menu-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Poffertjes_02.jpg/800px-Poffertjes_02.jpg" alt="Poffertjes" class="menu-img">
+                <div class="menu-content">
+                    <div class="menu-title">
+                        Poffertjes
+                        <span class="menu-price">R$ 28,00</span>
+                    </div>
+                    <p class="menu-desc">Pequenas e fofinhas mini panquecas feitas com fermento e farinha de trigo sarraceno. Servidas quentinhas com muita manteiga e açúcar de confeiteiro.</p>
+                </div>
+            </div>
+
+            <!-- Item 6: Stroopwafel -->
+            <div class="menu-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Stroopwafels_2.jpg/800px-Stroopwafels_2.jpg" alt="Stroopwafel" class="menu-img">
+                <div class="menu-content">
+                    <div class="menu-title">
+                        Stroopwafel
+                        <span class="menu-price">R$ 15,00</span>
+                    </div>
+                    <p class="menu-desc">O doce mais amado da Holanda! Dois waffles fininhos e crocantes unidos por um recheio de calda de caramelo rica e aromática.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Sabor da Holanda. Trazendo Amsterdã até você.</p>
+    </footer>
+
+</body>
+</html>
