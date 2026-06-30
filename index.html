@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabor de Amsterdã - Restaurante Holandês</title>
+    <style>
+        :root {
+            --orange: #FF4F00;
+            --blue: #21468B;
+            --white: #FFFFFF;
+            --light-bg: #F4F4F4;
+            --text-color: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--blue);
+            color: var(--white);
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background-color: var(--orange);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--blue);
+            margin: 3rem 0 2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--orange);
+            margin: 10px auto 0;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #ddd;
+        }
+
+        .menu-item-content {
+            padding: 1.5rem;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .menu-item-title {
+            font-size: 1.5rem;
+            color: var(--blue);
+            font-weight: bold;
+        }
+
+        .menu-item-price {
+            font-size: 1.25rem;
+            color: var(--orange);
+            font-weight: bold;
+            background: #fff3ed;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .menu-item-desc {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            background-color: var(--blue);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content p {
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            .menu-item-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Sabor de Amsterdã</h1>
+        <p>A autêntica culinária holandesa agora no Brasil. Descubra os sabores tradicionais dos Países Baixos preparados com ingredientes selecionados e muito carinho.</p>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">Nosso Cardápio</h2>
+
+        <div class="menu-grid">
+
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1541592102781-c84dfc65b6f3?w=600&q=80" alt="Bitterballen" onerror="this.src='https://via.placeholder.com/400x300?text=Bitterballen'">
+                <div class="menu-item-content">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-title">Bitterballen</h3>
+                        <span class="menu-item-price">R$ 35,00</span>
+                    </div>
+                    <p class="menu-item-desc">Clássicos bolinhos holandeses fritos, recheados com um cremoso ragu de carne desfiada. Servidos com mostarda escura. (Porção com 6 unidades)</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1621287317300-84c98f98ec19?w=600&q=80" alt="Stroopwafel" onerror="this.src='https://via.placeholder.com/400x300?text=Stroopwafel'">
+                <div class="menu-item-content">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-title">Stroopwafel</h3>
+                        <span class="menu-item-price">R$ 15,00</span>
+                    </div>
+                    <p class="menu-item-desc">A sobremesa mais famosa da Holanda! Dois finos waffles crocantes unidos por um delicioso e espesso recheio de caramelo.</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1554526683-9eb10ba2d5e7?w=600&q=80" alt="Poffertjes" onerror="this.src='https://via.placeholder.com/400x300?text=Poffertjes'">
+                <div class="menu-item-content">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-title">Poffertjes</h3>
+                        <span class="menu-item-price">R$ 22,00</span>
+                    </div>
+                    <p class="menu-item-desc">Mini panquecas fofinhas e leves, tradicionais das feiras de rua holandesas. Servidas quentes com muita manteiga e açúcar de confeiteiro.</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1599818838386-3f112c2a0d9f?w=600&q=80" alt="Kroket" onerror="this.src='https://via.placeholder.com/400x300?text=Kroket'">
+                <div class="menu-item-content">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-title">Kroket (Croquete)</h3>
+                        <span class="menu-item-price">R$ 18,00</span>
+                    </div>
+                    <p class="menu-item-desc">O autêntico croquete holandês, crocante por fora e macio por dentro, feito com carne bovina saborosa e especiarias.</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1605338166668-2a07c1b50493?w=600&q=80" alt="Haring" onerror="this.src='https://via.placeholder.com/400x300?text=Haring'">
+                <div class="menu-item-content">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-title">Haring</h3>
+                        <span class="menu-item-price">R$ 28,00</span>
+                    </div>
+                    <p class="menu-item-desc">Para os mais aventureiros: Arenque curado tradicionalmente, servido com cebolas picadas e picles. Uma verdadeira iguaria de Amsterdã.</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80" alt="Erwtensoep" onerror="this.src='https://via.placeholder.com/400x300?text=Erwtensoep'">
+                <div class="menu-item-content">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-title">Erwtensoep</h3>
+                        <span class="menu-item-price">R$ 25,00</span>
+                    </div>
+                    <p class="menu-item-desc">Uma encorpada e nutritiva sopa de ervilha, com linguiça defumada e bacon. Perfeita para os dias frios (Snert).</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1589301773812-4ebf6222718d?w=600&q=80" alt="Frikandel" onerror="this.src='https://via.placeholder.com/400x300?text=Frikandel'">
+                <div class="menu-item-content">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-title">Frikandel Speciaal</h3>
+                        <span class="menu-item-price">R$ 20,00</span>
+                    </div>
+                    <p class="menu-item-desc">A famosa salsicha sem pele holandesa frita. Na versão "speciaal", acompanha maionese, curry ketchup e cebolas cruas picadas.</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1627998679636-8e50b168ff15?w=600&q=80" alt="Tábua de Queijos Holandeses" onerror="this.src='https://via.placeholder.com/400x300?text=Queijos+Holandeses'">
+                <div class="menu-item-content">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-title">Tábua de Queijos Gouda e Edam</h3>
+                        <span class="menu-item-price">R$ 55,00</span>
+                    </div>
+                    <p class="menu-item-desc">Uma seleção dos melhores queijos da Holanda, acompanhados de mostarda com mel e torradas. Ideal para compartilhar.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p><strong>Sabor de Amsterdã</strong> - Restaurante Típico Holandês</p>
+            <p>📍 Rua das Tulipas, 123 - Bairro dos Moinhos, São Paulo, SP</p>
+            <p>📞 (11) 99999-9999 | ✉️ contato@sabordeamsterda.com.br</p>
+            <p style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.8;">© 2024 Sabor de Amsterdã. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
