@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabor de Amsterdã - Restaurante Holandês</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1512466699147-3bd48d88e83b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .card-img {
+            height: 250px;
+            object-fit: cover;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-orange-50 font-sans text-gray-800">
+
+    <!-- Header / Nav -->
+    <header class="bg-orange-600 text-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-wider">Sabor de Amsterdã 🇳🇱</h1>
+            <nav>
+                <ul class="flex space-x-6">
+                    <li><a href="#inicio" class="hover:text-orange-200 transition">Início</a></li>
+                    <li><a href="#cardapio" class="hover:text-orange-200 transition">Cardápio</a></li>
+                    <li><a href="#contato" class="hover:text-orange-200 transition">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-bg h-[600px] flex items-center justify-center text-center text-white">
+        <div class="px-4">
+            <h2 class="text-5xl md:text-6xl font-bold mb-4 drop-shadow-lg">Bem-vindo à Holanda no Brasil</h2>
+            <p class="text-xl md:text-2xl mb-8 drop-shadow-md">Experimente a autêntica gastronomia dos Países Baixos, preparada com tradição e amor.</p>
+            <a href="#cardapio" class="bg-orange-500 hover:bg-orange-700 text-white font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105 shadow-lg">Ver o Cardápio</a>
+        </div>
+    </section>
+
+    <!-- Cardápio Section -->
+    <section id="cardapio" class="py-16 container mx-auto px-6">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-orange-800 mb-4">Nosso Cardápio Tradicional</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">Viaje pelos sabores de Amsterdã sem sair do país. Conheça nossas especialidades feitas com ingredientes selecionados e receitas originais.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+            <!-- Item 1: Stroopwafel -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Stroopwafel.jpg" alt="Stroopwafel" class="card-img">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-2xl font-bold text-orange-700">Stroopwafel</h3>
+                        <span class="text-xl font-semibold text-green-600">R$ 22,00</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">A sobremesa mais famosa da Holanda! Duas finas camadas de waffle recheadas com um delicioso e autêntico caramelo.</p>
+                    <button class="w-full bg-orange-100 text-orange-700 font-semibold py-2 rounded hover:bg-orange-200 transition">Pedir Agora</button>
+                </div>
+            </div>
+
+            <!-- Item 2: Bitterballen -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Bitterballetjes.jpeg" alt="Bitterballen" class="card-img">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-2xl font-bold text-orange-700">Bitterballen</h3>
+                        <span class="text-xl font-semibold text-green-600">R$ 49,90</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">O petisco de bar nacional. Bolinhas fritas e crocantes recheadas com um cremoso ragu de carne bovina. Acompanha mostarda.</p>
+                    <button class="w-full bg-orange-100 text-orange-700 font-semibold py-2 rounded hover:bg-orange-200 transition">Pedir Agora</button>
+                </div>
+            </div>
+
+            <!-- Item 3: Stamppot -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Stamppot_spinazie.jpg/1280px-Stamppot_spinazie.jpg" alt="Stamppot" class="card-img">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-2xl font-bold text-orange-700">Stamppot (Eisbein)</h3>
+                        <span class="text-xl font-semibold text-green-600">R$ 239,00</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">A melhor comida reconfortante! Purê de batatas com vegetais, acompanhado de um suculento joelho de porco e salsichão. (Serve 3-4 pessoas)</p>
+                    <button class="w-full bg-orange-100 text-orange-700 font-semibold py-2 rounded hover:bg-orange-200 transition">Pedir Agora</button>
+                </div>
+            </div>
+
+            <!-- Item 4: Kibbeling -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Kibbeling_is_a_famous_Dutch_street_food.jpg/1280px-Kibbeling_is_a_famous_Dutch_street_food.jpg" alt="Kibbeling" class="card-img">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-2xl font-bold text-orange-700">Kibbeling</h3>
+                        <span class="text-xl font-semibold text-green-600">R$ 65,00</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Pedaços de peixe branco empanados e fritos até ficarem perfeitamente crocantes. Servido com molho tártaro ou remoulade.</p>
+                    <button class="w-full bg-orange-100 text-orange-700 font-semibold py-2 rounded hover:bg-orange-200 transition">Pedir Agora</button>
+                </div>
+            </div>
+
+            <!-- Item 5: Batata Frita -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Patatas_fritas.jpg/1280px-Patatas_fritas.jpg" alt="Batata Frita Holandesa" class="card-img">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-2xl font-bold text-orange-700">Patat (Fritas)</h3>
+                        <span class="text-xl font-semibold text-green-600">R$ 30,00</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">A paixão nacional em forma de cone! Batatas fritas grossas, crocantes por fora e macias por dentro, com maionese holandesa.</p>
+                    <button class="w-full bg-orange-100 text-orange-700 font-semibold py-2 rounded hover:bg-orange-200 transition">Pedir Agora</button>
+                </div>
+            </div>
+
+            <!-- Item 6: Haring -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Hollandse_Nieuwe_001.JPG/1280px-Hollandse_Nieuwe_001.JPG" alt="Hollandse Nieuwe (Arenque)" class="card-img">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-2xl font-bold text-orange-700">Hollandse Nieuwe</h3>
+                        <span class="text-xl font-semibold text-green-600">R$ 75,00</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">O clássico arenque curado, servido tradicionalmente com cebolas cruas picadas. Uma verdadeira imersão na cultura local.</p>
+                    <button class="w-full bg-orange-100 text-orange-700 font-semibold py-2 rounded hover:bg-orange-200 transition">Pedir Agora</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer / Contato -->
+    <footer id="contato" class="bg-gray-800 text-white py-10">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <h4 class="text-2xl font-bold text-orange-500 mb-4">Sabor de Amsterdã</h4>
+                <p class="text-gray-400">Trazendo o melhor da culinária dos Países Baixos diretamente para a sua mesa, com afeto e qualidade.</p>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold mb-4">Contato</h4>
+                <p class="text-gray-400">📍 Rua das Tulipas, 123 - Centro</p>
+                <p class="text-gray-400">📞 (11) 99999-0000</p>
+                <p class="text-gray-400">✉️ contato@sabordeamsterda.com.br</p>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold mb-4">Horário de Funcionamento</h4>
+                <p class="text-gray-400">Terça a Sexta: 18h às 23h</p>
+                <p class="text-gray-400">Sábados e Domingos: 12h às 23h</p>
+                <p class="text-gray-400">Segunda: Fechado</p>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-500 text-sm">
+            &copy; 2024 Sabor de Amsterdã. Todos os direitos reservados.
+        </div>
+    </footer>
+
+</body>
+</html>
