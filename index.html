@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Moinho Holandês - Restaurante Típico</title>
+    <style>
+        :root {
+            --orange: #FF9B00;
+            --blue: #21468B;
+            --white: #FFFFFF;
+            --light-gray: #F5F5F5;
+            --dark-text: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-gray);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--blue);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 1rem;
+            border-bottom: 5px solid var(--orange);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .about {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .about h2 {
+            color: var(--blue);
+            margin-bottom: 1rem;
+        }
+
+        .menu-section {
+            margin-bottom: 4rem;
+        }
+
+        .menu-section h2 {
+            font-size: 2rem;
+            color: var(--orange);
+            border-bottom: 2px solid var(--orange);
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-content {
+            padding: 1.5rem;
+        }
+
+        .menu-content h3 {
+            color: var(--blue);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            color: var(--orange);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .menu-content p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background-color: var(--dark-text);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>O Moinho Holandês</h1>
+        <p>A autêntica culinária dos Países Baixos no coração do Brasil</p>
+    </header>
+
+    <div class="container">
+        <section class="about">
+            <h2>Bem-vindo à nossa casa!</h2>
+            <p>Descubra os sabores tradicionais da Holanda preparados com ingredientes frescos e receitas passadas de geração em geração. Nossa missão é proporcionar uma verdadeira viagem gastronômica a Amsterdã através de pratos deliciosos e reconfortantes.</p>
+        </section>
+
+        <section class="menu-section">
+            <h2>Entradas e Aperitivos</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Bitterbal.jpg/1280px-Bitterbal.jpg" alt="Bitterballen">
+                    <div class="menu-content">
+                        <h3>Bitterballen <span class="price">R$ 40,63</span></h3>
+                        <p>Clássicos bolinhos holandeses fritos, recheados com um cremoso ragu de carne. Crocantes por fora, macios por dentro. Acompanha mostarda escura.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-section">
+            <h2>Pratos Principais</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Boerenkool_stamppot.jpg/1280px-Boerenkool_stamppot.jpg" alt="Stamppot">
+                    <div class="menu-content">
+                        <h3>Stamppot Tradicional <span class="price">R$ 67,78</span></h3>
+                        <p>O prato caseiro mais amado da Holanda! Delicioso purê de batatas rústico misturado com couve (boerenkool) e servido com uma suculenta linguiça defumada.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/De_zeven_Pannenkoeken.JPG/960px-De_zeven_Pannenkoeken.JPG" alt="Pannenkoeken">
+                    <div class="menu-content">
+                        <h3>Pannenkoeken <span class="price">R$ 60,74</span></h3>
+                        <p>As famosas panquecas holandesas, maiores e mais finas que as americanas. Acompanhadas de bacon crocante, queijo gouda e xarope de maçã.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-section">
+            <h2>Sobremesas</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Stroopwafel.jpg" alt="Stroopwafel">
+                    <div class="menu-content">
+                        <h3>Stroopwafel Artesanal <span class="price">R$ 20,50</span></h3>
+                        <p>O doce holandês mais famoso do mundo! Duas finas camadas de waffle com um recheio generoso de xarope de caramelo quente.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <h2>O Moinho Holandês</h2>
+        <p>Aberto de Terça a Domingo, das 11h às 23h</p>
+        <p>Rua das Tulipas, 123 - Centro</p>
+        <p>Contato: (11) 99999-9999</p>
+    </footer>
+
+</body>
+</html>
