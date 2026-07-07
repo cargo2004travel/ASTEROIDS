@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabor da Holanda - O Melhor da Culinária Holandesa</title>
+    <style>
+        :root {
+            --primary-color: #f39200; /* Dutch Orange */
+            --bg-color: #fffaf0;
+            --text-color: #333;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+        header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Poffertjes_001.jpg/1280px-Poffertjes_001.jpg') center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+        header p {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background-color: #d68000;
+        }
+        .menu-section {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .menu-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .menu-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .menu-content {
+            padding: 20px;
+            text-align: center;
+        }
+        .menu-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        .menu-content p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        .price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Sabor da Holanda</h1>
+        <p>A autêntica culinária holandesa pertinho de você</p>
+        <a href="#cardapio" class="btn">Ver Cardápio</a>
+    </header>
+
+    <section id="cardapio" class="menu-section">
+        <h2>Nosso Cardápio</h2>
+        <div class="menu-grid">
+
+            <div class="menu-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/20220602_bitterballen_different_types.jpg/1280px-20220602_bitterballen_different_types.jpg" alt="Bitterballen">
+                <div class="menu-content">
+                    <h3>Bitterballen</h3>
+                    <p>Porção de bolinhos de carne cremosos por dentro e incrivelmente crocantes por fora, servidos com mostarda tradicional.</p>
+                    <div class="price">R$ 38,00</div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Kibbeling_Zwolle.jpg/500px-Kibbeling_Zwolle.jpg" alt="Kibbeling">
+                <div class="menu-content">
+                    <h3>Kibbeling</h3>
+                    <p>Pedaços suculentos de peixe branco empanados e fritos, temperados com especiarias holandesas e molho de alho.</p>
+                    <div class="price">R$ 45,00</div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Poffertjes-Melkhuis_%28cropped%29.jpg/500px-Poffertjes-Melkhuis_%28cropped%29.jpg" alt="Poffertjes">
+                <div class="menu-content">
+                    <h3>Poffertjes</h3>
+                    <p>Mini panquecas fofinhas e macias, tradicionalmente servidas quentes com um generoso pedaço de manteiga e açúcar de confeiteiro.</p>
+                    <div class="price">R$ 28,00</div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Stroopwafel.jpg/330px-Stroopwafel.jpg" alt="Stroopwafel">
+                <div class="menu-content">
+                    <h3>Stroopwafel</h3>
+                    <p>O famoso biscoito holandês! Duas finas camadas de massa de waffle unidas por um delicioso e espesso recheio de caramelo (stroop).</p>
+                    <div class="price">R$ 15,00</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Sabor da Holanda. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
